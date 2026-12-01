@@ -14,7 +14,12 @@ pipeline {
     stages {
         stage('Test') {
             steps {
-                sh 'sh ./gradlew --no-daemon test'
+                sh '''
+                    set -eu
+                    set +x
+                    export JWT_SECRET="$(openssl rand -base64 32)"
+                    sh ./gradlew --no-daemon test
+                '''
             }
         }
 
