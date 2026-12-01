@@ -51,6 +51,7 @@ pipeline {
                                     git branch: 'main',
                                         credentialsId: 'github-infra-write',
                                         poll: false,
+                                        changelog: false,
                                         url: 'https://github.com/Hyundai-Parts-Integrated-ERP/infra.git'
 
                                     withCredentials([gitUsernamePassword(
