@@ -1,3 +1,15 @@
 spring:
   application:
     name: server-gateway
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    disable-swagger-default-url: true
+    urls:
+      - { name: User, url: /docs/user }
+      - { name: Item, url: /docs/item }
+      - { name: Inventory, url: /docs/inventory }
+      - { name: procurement, url: /docs/procurement }
+      - { name: sales, url: /docs/sales }
+      - { name: notification, url: /docs/notification }

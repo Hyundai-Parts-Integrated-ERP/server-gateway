@@ -9,27 +9,75 @@ spring:
               predicates:
                 - Path=/api/v1/user/**
 
+            - id: docs-user
+              uri: ${USER_AUTH_SERVICE_URL}
+              predicates:
+                - Path=/docs/user
+              filters:
+                - PreserveHostHeader
+                - SetPath=/v3/api-docs
+
             - id: item
               uri: ${ITEM_SERVICE_URL}
               predicates:
-                  - Path=/api/v1/item/**
+                - Path=/api/v1/item/**
+
+            - id: docs-item
+              uri: ${ITEM_SERVICE_URL}
+              predicates:
+                - Path=/docs/item
+              filters:
+                - PreserveHostHeader
+                - SetPath=/v3/api-docs
 
             - id: procurement
               uri: ${PROCUREMENT_SERVICE_URL}
               predicates:
                 - Path=/api/v1/procurement/**
 
+            - id: docs-procurement
+              uri: ${PROCUREMENT_SERVICE_URL}
+              predicates:
+                - Path=/docs/procurement
+              filters:
+                - PreserveHostHeader
+                - SetPath=/v3/api-docs
+
             - id: inventory
               uri: ${INVENTORY_SERVICE_URL}
               predicates:
                 - Path=/api/v1/inventory/**
+
+            - id: docs-inventory
+              uri: ${INVENTORY_SERVICE_URL}
+              predicates:
+                - Path=/docs/inventory
+              filters:
+                - PreserveHostHeader
+                - SetPath=/v3/api-docs
 
             - id: sales
               uri: ${SALES_SERVICE_URL}
               predicates:
                 - Path=/api/v1/sales/**
 
+            - id: docs-sales
+              uri: ${SALES_SERVICE_URL}
+              predicates:
+                - Path=/docs/sales
+              filters:
+                - PreserveHostHeader
+                - SetPath=/v3/api-docs
+
             - id: notification
               uri: ${NOTIFICATION_SERVICE_URL}
               predicates:
                 - Path=/api/v1/notification/**
+
+            - id: docs-notification
+              uri: ${NOTIFICATION_SERVICE_URL}
+              predicates:
+                - Path=/docs/notification
+              filters:
+                - PreserveHostHeader
+                - SetPath=/v3/api-docs
