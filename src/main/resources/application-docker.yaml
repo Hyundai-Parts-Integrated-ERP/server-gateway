@@ -7,29 +7,29 @@ spring:
             - id: user-auth
               uri: ${USER_AUTH_SERVICE_URL}
               predicates:
-                - Path=/api/v1/user
+                - Path=/api/v1/user/**
 
             - id: item
               uri: ${ITEM_SERVICE_URL}
               predicates:
-                  - Path=/api/v1/item
+                  - Path=/api/v1/item/**
 
             - id: procurement
               uri: ${PROCUREMENT_SERVICE_URL}
               predicates:
-                - Path=/api/v1/procurement
+                - Path=/api/v1/procurement/**
 
             - id: inventory
               uri: ${INVENTORY_SERVICE_URL}
               predicates:
-                - Path=/api/v1/inventory
+                - Path=/api/v1/inventory/**
 
             - id: sales
               uri: ${SALES_SERVICE_URL}
               predicates:
-                - Path=/api/v1/sales
+                - Path=/api/v1/sales/**
 
             - id: notification
               uri: ${NOTIFICATION_SERVICE_URL}
               predicates:
-                - Path=/api/v1/notification
+                - Path=/api/v1/notification/**
