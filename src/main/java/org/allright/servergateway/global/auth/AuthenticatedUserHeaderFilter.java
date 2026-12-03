@@ -20,6 +20,7 @@ public class AuthenticatedUserHeaderFilter implements GlobalFilter {
                             headers.remove(AuthHeaders.ROLE);
                             headers.remove(AuthHeaders.TENANCY_TYPE);
                             headers.remove(AuthHeaders.TENANCY_CODE);
+                            headers.remove(AuthHeaders.WORK_CONTEXT);
                         }))
                 .build();
         return exchange.getPrincipal()
@@ -32,6 +33,7 @@ public class AuthenticatedUserHeaderFilter implements GlobalFilter {
                                 headers.set(AuthHeaders.ROLE, jwt.getClaimAsString("role"));
                                 headers.set(AuthHeaders.TENANCY_TYPE, jwt.getClaimAsString("tenancyType"));
                                 headers.set(AuthHeaders.TENANCY_CODE, jwt.getClaimAsString("tenancyCode"));
+                                headers.set(AuthHeaders.WORK_CONTEXT, jwt.getClaimAsString("workContext"));
                             }))
                             .build();
                 })

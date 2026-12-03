@@ -77,7 +77,8 @@ public class SecurityConfig {
                 new JwtClaimValidator<Object>("sub", nonBlankText),
                 new JwtClaimValidator<Object>("role", nonBlankText),
                 new JwtClaimValidator<Object>("tenancyType", nonBlankText),
-                new JwtClaimValidator<Object>("tenancyCode", nonBlankText)
+                new JwtClaimValidator<Object>("tenancyCode", nonBlankText),
+                new JwtClaimValidator<Object>("workContext", nonBlankText)
         ));
 
         return decoder;
