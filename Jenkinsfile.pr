@@ -1,0 +1,26 @@
+pipeline {
+    agent any
+
+    options {
+        disableConcurrentBuilds()
+    }
+
+    stages {
+        stage('Test') {
+            steps {
+                sh '''
+                    set -eu
+                    set +x
+                    export JWT_SECRET="$(openssl rand -base64 32)"
+                    sh ./gradlew --no-daemon test
+                '''
+            }
+        }
+
+        stage('Build image') {
+            steps {
+                sh 'docker build -t "server-gateway-pr:${CHANGE_ID}-${BUILD_NUMBER}" .'
+            }
+        }
+    }
+}
