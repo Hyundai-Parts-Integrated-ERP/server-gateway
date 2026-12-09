@@ -33,8 +33,10 @@ public class SecurityConfig {
                 .httpBasic(basic -> basic.disable())
                 .authorizeExchange(auth -> {
                     auth.pathMatchers(HttpMethod.POST,
-                            "/api/v1/user/auth/login",
-                            "/api/v1/user/auth/refresh").permitAll();
+                            "/api/v1/user/auth/web/login",
+                            "/api/v1/user/auth/app/login",
+                            "/api/v1/user/auth/web/refresh",
+                            "/api/v1/user/auth/app/refresh").permitAll();
 
                     auth.pathMatchers(HttpMethod.GET,
                             "/actuator/health",
