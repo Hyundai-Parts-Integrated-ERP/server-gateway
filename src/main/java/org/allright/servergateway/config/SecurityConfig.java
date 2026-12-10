@@ -47,7 +47,9 @@ public class SecurityConfig {
                             "/api/v1/user/auth/app/refresh").permitAll();
 
                     auth.pathMatchers(HttpMethod.GET,
-                            "/actuator/health").permitAll();
+                            "/actuator/health",
+                            "/actuator/health/liveness",
+                            "/actuator/health/readiness").permitAll();
 
                     if (docsPublic) {
                         auth.pathMatchers(HttpMethod.GET,
