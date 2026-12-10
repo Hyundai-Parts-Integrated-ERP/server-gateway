@@ -3,6 +3,7 @@ package org.allright.servergateway.config;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.web.server.ServerHttpSecurity;
@@ -12,10 +13,15 @@ import org.springframework.security.oauth2.jwt.JwtValidators;
 import org.springframework.security.oauth2.jwt.NimbusReactiveJwtDecoder;
 import org.springframework.security.oauth2.jwt.ReactiveJwtDecoder;
 import org.springframework.security.web.server.SecurityWebFilterChain;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.reactive.CorsConfigurationSource;
+import org.springframework.web.cors.reactive.UrlBasedCorsConfigurationSource;
 
 import javax.crypto.spec.SecretKeySpec;
 import java.time.Instant;
+import java.util.Arrays;
 import java.util.Base64;
+import java.util.List;
 import java.util.Objects;
 import java.util.function.Predicate;
 
@@ -25,9 +31,11 @@ public class SecurityConfig {
     @Bean
     SecurityWebFilterChain securityFilterChain(
             ServerHttpSecurity http,
+            CorsConfigurationSource corsConfigurationSource,
             @Value("${GATEWAY_DOCS_PUBLIC:false}") boolean docsPublic
     ) {
         return http
+                .cors(cors -> cors.configurationSource(corsConfigurationSource))
                 .csrf(csrf -> csrf.disable())
                 .formLogin(form -> form.disable())
                 .httpBasic(basic -> basic.disable())
@@ -39,8 +47,7 @@ public class SecurityConfig {
                             "/api/v1/user/auth/app/refresh").permitAll();
 
                     auth.pathMatchers(HttpMethod.GET,
-                            "/actuator/health",
-                            "/actuator/**").permitAll();
+                            "/actuator/health").permitAll();
 
                     if (docsPublic) {
                         auth.pathMatchers(HttpMethod.GET,
@@ -54,6 +61,28 @@ public class SecurityConfig {
                 })
                 .oauth2ResourceServer(oauth -> oauth.jwt(Customizer.withDefaults()))
                 .build();
+    }
+
+    @Bean
+    CorsConfigurationSource corsConfigurationSource(
+            @Value("${GATEWAY_CORS_ALLOWED_ORIGINS:}") String configuredOrigins
+    ) {
+        var allowedOrigins = Arrays.stream(configuredOrigins.split(","))
+                .map(String::strip)
+                .filter(origin -> !origin.isEmpty())
+                .toList();
+
+        var source = new UrlBasedCorsConfigurationSource();
+        if (!allowedOrigins.isEmpty()) {
+            var configuration = new CorsConfiguration();
+            configuration.setAllowedOrigins(allowedOrigins);
+            configuration.setAllowedMethods(List.of("GET", "POST", "PATCH"));
+            configuration.setAllowedHeaders(List.of(HttpHeaders.AUTHORIZATION, HttpHeaders.CONTENT_TYPE, "Idempotency-Key"));
+            configuration.setAllowCredentials(true);
+            configuration.validateAllowCredentials();
+            source.registerCorsConfiguration("/api/v1/**", configuration);
+        }
+        return source;
     }
 
     @Bean
